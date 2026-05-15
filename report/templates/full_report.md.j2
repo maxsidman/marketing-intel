@@ -1,0 +1,201 @@
+# B2B Marketing Intelligence Report: {{ company }}
+
+**Website:** {{ url }}
+**Generated:** {{ generated_at }}
+**Collectors run:** {{ collectors_run | join(", ") }}
+
+---
+
+## Executive Summary
+
+**Overall Score: {{ overall_score }}/10**
+
+| Dimension | Score |
+|-----------|-------|
+| Messaging & Positioning | {{ scores.messaging }}/10 |
+| Channel Mix | {{ scores.channels }}/10 |
+| Content Strategy | {{ scores.content }}/10 |
+| Competitive Standing | {{ scores.competitive }}/10 |
+
+{{ executive_summary }}
+
+---
+
+## 1. Scraped Signals
+
+### Website
+
+| Signal | Value |
+|--------|-------|
+| Headline | {{ website.headline or "*(not found)*" }} |
+| Subheadline | {{ website.subheadline or "*(not found)*" }} |
+| Primary CTA | {{ website.primary_cta or "*(not found)*" }} |
+| Meta Description | {{ website.meta_description or "*(not found)*" }} |
+| Nav Items | {{ website.nav_structure | join(", ") or "*(none)*" }} |
+| Persona Language | {{ website.persona_language | join(", ") or "*(none detected)*" }} |
+
+### Competitive Listings
+
+| Platform | Found | Rating | Reviews | Categories |
+|----------|-------|--------|---------|------------|
+| G2 | {{ "Yes" if g2.found else "No" }} | {{ g2.rating or "—" }} | {{ g2.review_count or "—" }} | {{ g2.categories | join(", ") or "—" }} |
+| Capterra | {{ "Yes" if capterra.found else "No" }} | {{ capterra.rating or "—" }} | {{ capterra.review_count or "—" }} | {{ capterra.categories | join(", ") or "—" }} |
+
+**Known competitors:** {{ competitors | join(", ") or "None identified" }}
+
+### News Coverage
+
+**{{ news_count }} articles found** — Top topics: {{ news_topics | join(", ") or "none" }}
+
+{% if news_articles %}
+| Title | Source | Date |
+|-------|--------|------|
+{% for a in news_articles %}| {{ a.title[:80] }} | {{ a.source }} | {{ a.published[:10] }} |
+{% endfor %}
+{% endif %}
+
+---
+
+## 2. Messaging & Positioning
+
+**Score: {{ messaging.scores.value_proposition_clarity | default("—") }}/10 (Value Prop) · {{ messaging.scores.icp_specificity | default("—") }}/10 (ICP) · {{ messaging.scores.messaging_differentiation | default("—") }}/10 (Differentiation)**
+
+**Positioning archetype:** {{ messaging.positioning_archetype | default("Unknown") }}
+**ICP signals:** {{ messaging.icp_signals | join(", ") | default("None identified") }}
+
+### Score Breakdown
+
+| Dimension | Score | Rationale |
+|-----------|-------|-----------|
+| Value Prop Clarity | {{ messaging.scores.value_proposition_clarity | default("—") }}/10 | {{ messaging.score_rationale.value_proposition_clarity | default("") }} |
+| ICP Specificity | {{ messaging.scores.icp_specificity | default("—") }}/10 | {{ messaging.score_rationale.icp_specificity | default("") }} |
+| Differentiation | {{ messaging.scores.messaging_differentiation | default("—") }}/10 | {{ messaging.score_rationale.messaging_differentiation | default("") }} |
+| CTA Strength | {{ messaging.scores.cta_strength | default("—") }}/10 | {{ messaging.score_rationale.cta_strength | default("") }} |
+| Headline Impact | {{ messaging.scores.headline_impact | default("—") }}/10 | {{ messaging.score_rationale.headline_impact | default("") }} |
+
+### Key Insights
+{% for insight in messaging.insights | default([]) %}
+- {{ insight }}
+{% endfor %}
+
+### Top Recommendations
+{% for rec in messaging.recommendations | default([]) %}
+**{{ rec.priority }}. {{ rec.title }}**
+- *Problem:* {{ rec.problem }}
+- *Fix:* {{ rec.fix }}
+
+{% endfor %}
+
+---
+
+## 3. Channel Mix
+
+**Score: {{ channel_avg }}/10**
+
+**Active channels:** {{ channels.active_channels | join(", ") | default("Unknown") }}
+**Likely missing:** {{ channels.missing_channels | join(", ") | default("None identified") }}
+
+### Score Breakdown
+
+| Dimension | Score | Rationale |
+|-----------|-------|-----------|
+| Channel Diversity | {{ channels.scores.channel_diversity | default("—") }}/10 | {{ channels.score_rationale.channel_diversity | default("") }} |
+| Paid Presence | {{ channels.scores.paid_presence | default("—") }}/10 | {{ channels.score_rationale.paid_presence | default("") }} |
+| Social Engagement | {{ channels.scores.social_engagement | default("—") }}/10 | {{ channels.score_rationale.social_engagement | default("") }} |
+| Content Distribution | {{ channels.scores.content_distribution | default("—") }}/10 | {{ channels.score_rationale.content_distribution | default("") }} |
+| Earned Media | {{ channels.scores.earned_media | default("—") }}/10 | {{ channels.score_rationale.earned_media | default("") }} |
+
+### Key Insights
+{% for insight in channels.insights | default([]) %}
+- {{ insight }}
+{% endfor %}
+
+### Top Recommendations
+{% for rec in channels.recommendations | default([]) %}
+**{{ rec.priority }}. {{ rec.title }}**
+- *Problem:* {{ rec.problem }}
+- *Fix:* {{ rec.fix }}
+
+{% endfor %}
+
+---
+
+## 4. Content Strategy
+
+**Score: {{ content_avg }}/10**
+
+**Content themes:** {{ content.content_themes | join(", ") | default("None identified") }}
+**Content gaps:** {{ content.content_gaps | join(", ") | default("None identified") }}
+
+### Score Breakdown
+
+| Dimension | Score | Rationale |
+|-----------|-------|-----------|
+| Content Depth | {{ content.scores.content_depth | default("—") }}/10 | {{ content.score_rationale.content_depth | default("") }} |
+| Topic Authority | {{ content.scores.topic_authority | default("—") }}/10 | {{ content.score_rationale.topic_authority | default("") }} |
+| SEO Signals | {{ content.scores.seo_signals | default("—") }}/10 | {{ content.score_rationale.seo_signals | default("") }} |
+| Social Content | {{ content.scores.social_content_quality | default("—") }}/10 | {{ content.score_rationale.social_content_quality | default("") }} |
+| Thought Leadership | {{ content.scores.thought_leadership | default("—") }}/10 | {{ content.score_rationale.thought_leadership | default("") }} |
+
+### Key Insights
+{% for insight in content.insights | default([]) %}
+- {{ insight }}
+{% endfor %}
+
+### Top Recommendations
+{% for rec in content.recommendations | default([]) %}
+**{{ rec.priority }}. {{ rec.title }}**
+- *Problem:* {{ rec.problem }}
+- *Fix:* {{ rec.fix }}
+
+{% endfor %}
+
+---
+
+## 5. Competitive Standing
+
+**Score: {{ competitive_avg }}/10**
+
+**Category:** {{ competitive_analysis.category | default("Unknown") }}
+**Inferred competitors:** {{ competitive_analysis.inferred_competitors | join(", ") | default("None identified") }}
+**Differentiation gaps:** {{ competitive_analysis.differentiation_gaps | join(", ") | default("None identified") }}
+
+### Score Breakdown
+
+| Dimension | Score | Rationale |
+|-----------|-------|-----------|
+| Market Presence | {{ competitive_analysis.scores.market_presence | default("—") }}/10 | {{ competitive_analysis.score_rationale.market_presence | default("") }} |
+| Review Authority | {{ competitive_analysis.scores.review_authority | default("—") }}/10 | {{ competitive_analysis.score_rationale.review_authority | default("") }} |
+| Differentiation | {{ competitive_analysis.scores.competitive_differentiation | default("—") }}/10 | {{ competitive_analysis.score_rationale.competitive_differentiation | default("") }} |
+| Category Leadership | {{ competitive_analysis.scores.category_leadership | default("—") }}/10 | {{ competitive_analysis.score_rationale.category_leadership | default("") }} |
+| Positioning vs Competitors | {{ competitive_analysis.scores.positioning_clarity_vs_competitors | default("—") }}/10 | {{ competitive_analysis.score_rationale.positioning_clarity_vs_competitors | default("") }} |
+
+### Key Insights
+{% for insight in competitive_analysis.insights | default([]) %}
+- {{ insight }}
+{% endfor %}
+
+### Top Recommendations
+{% for rec in competitive_analysis.recommendations | default([]) %}
+**{{ rec.priority }}. {{ rec.title }}**
+- *Problem:* {{ rec.problem }}
+- *Fix:* {{ rec.fix }}
+
+{% endfor %}
+
+---
+
+## 6. Priority Action Plan
+
+The following recommendations are ranked by combined impact across all dimensions:
+
+{% for rec in top_recommendations %}
+### {{ loop.index }}. {{ rec.title }} *({{ rec.source }})*
+- **Problem:** {{ rec.problem }}
+- **Fix:** {{ rec.fix }}
+
+{% endfor %}
+
+---
+
+*Report generated by marketing-intel · Powered by Claude claude-opus-4-7*
